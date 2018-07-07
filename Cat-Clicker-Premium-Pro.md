@@ -1,6 +1,6 @@
 ## `index.html`
 
-Create the basic structure for the index page.
+### Create the basic structure for the index page.
 
 ```
 <!DOCTYPE html>
@@ -245,7 +245,7 @@ If you view the `index.html` on a browser, you will see the image of the first c
 
 ***
 
-### Event listener
+### Event Listener
 
 Let's make the list of cat names clickable and show the image of the cat object we have clicked. 
 
@@ -294,7 +294,7 @@ Now the image of the cat changes when you click on the name in the list.
 
 ## `premium-pro.css`
 
-### basic styles
+### Basic Styles
 
 ```
 body {
