@@ -14,7 +14,7 @@ Create the basic structure for the index page.
 <body>
     <ul class="cat-list"></ul>
 	<div class="cats">
-		<img id="cat-img"  src="" alt="image of a cat">
+		<img class="cat-img"  src="" alt="image of a cat">
 		<h5 class="cat-name"></h5>
 		<span class="click-count"></span>
 	</div>
@@ -118,7 +118,7 @@ At the moment nothing is showing, as nothing has been added to the methods.
 
 Let's start with rendering the list of cat names onto the page. 
 
-1. Tell the `octopus` to initialize the `catListView.init` function.
+1. Tell `octopus.init` to initialize the `catListView.init` function.
 
 2. Fetch the `cats` array form the model object.
 
@@ -153,7 +153,7 @@ var catListView = {
 
 5. Tell the `catListView.render` method to get the `cats` array.
 
-6. Loop over the `cats` array, get the cats names and show them as a list
+6. Loop over the `cats` array, get the cat names and show them as a list.
 
 ```
 var catListView = {
@@ -176,13 +176,52 @@ var catListView = {
 }
 ```
 
-
-
-
-
- 
+If you view the `index.html` on a browser, you will see a basic list of all the cat names.
 
 ***
+
+### Cats View
+
+Le's set up the first cat as the `currentCat` and render first cat image when the page loads.
+
+1. Set the `currentCat` as the first cat in `octopus.init` function.
+
+2. Tell `octopus.init` to initialize the `catsView.init` function.
+
+```
+var octopus = {
+
+    init: function() {
+        // set our current cat to the first one in the list
+        model.currentCat = model.cats[0];
+
+        // tell our views to initialize
+        catListView.init();
+        catView.init();
+    },
+}
+```
+
+3. Store the `cat-image` element in `catsView.catImageItem`.
+
+4. Tell the `catsView.init` method to initialize the `catsView.render` function.
+
+```
+var catsView = {
+
+	init: function() {
+        // store the DOM element for easy access later
+        this.catImageItem = document.querySelector('.cat-img');
+
+        // render this view (update the DOM elements with the right values)
+        this.render();
+	},
+```
+
+5. Tell the `catListView.render` method to get the `cats` array.
+
+6. Loop over the `cats` array, get the cat names and show them as a list.
+
 
 ## `premium-pro.css`
 
@@ -215,6 +254,4 @@ body {
 	padding: 1em;
 }
 ```
-
-Let's style the `cat-list` class
 
