@@ -247,7 +247,7 @@ If you view the `index.html` on a browser, you will see the image of the first c
 
 ### Event listener
 
-Let's make the list of cat names clickable. 
+Let's make the list of cat names clickable and show the image of the cat object we have clicked. 
 
 1. Add a `setCurrentCat` method to the `octopus` object.
 
