@@ -116,7 +116,7 @@ At the moment nothing is showing, as nothing has been added to the methods.
 
 ### Cat List View
 
-Let's start with rendering the list of cat names onto the page. 
+Let's start with rendering the list of cat names on the page. 
 
 1. Tell `octopus.init` to initialize the `catListView.init` function.
 
