@@ -1,6 +1,6 @@
 ## `index.html`
 
-Lets, create the basic structure for the index page.
+Create the basic structure for the index page.
 
 ```
 <!DOCTYPE html>
@@ -24,11 +24,17 @@ Lets, create the basic structure for the index page.
 </html>
 ```
 
-## `premiumpro.js`
+***
 
-1. Create a **model** object with `cats` array method, that has five objects, one for each cat.
+## `premium-pro.js`
 
-2. Add a key property named `currentCat` with an initial value of `null` (this value will change, depending on which cat is clicked.
+### Model, Views and Octopus
+
+1. Create a **model** object
+
+2. Add an array method for `cats` that has five objects, one for each cat.
+
+3. Add a `currentCat` property with an initial value of `null` (this value will change, depending on which cat is clicked).
 
 ```
 var model = {
@@ -66,9 +72,9 @@ var model = {
 };
 ```
 
-3. Create two **view** objects, one for the `cat-list`, the other for the `cats` (see index.html). 
+4. Create two **view** objects, one for the `cat-list`, the other for the `cats` (see index.html). 
 
-4. add an `init` and `render` methods for both.
+5. Add an `init` and `render` methods for both.
 
 ```
 var catsView = {
@@ -87,31 +93,96 @@ var catListView = {
 };
 ```
 
-5. Create a **octopus** object that mediates between the model and view.
+6. Create a **octopus** object that mediates between the model and the views.
 
-6. add an `init` method that tells what to show when the page loads.
+7. Add an `init` method that tells what to show when the page loads.
 
-7. Run it by calling the `octopus.init()` method.
+8. Run it by calling the `octopus.init()` method.
 
 
 ```
 var octopus = {
 	init: function() {
-	// set our current cat to the first one in the list
-        model.currentCat = model.cats[0];
-
-        // tell our views to initialize
-        catListView.init();
-        catsView.init();
 	}
-
 };
 
 // make it go!
 octopus.init();
+```
+
+At the moment nothing is showing, as nothing has been added to the methods. 
+
+***
+
+### Cat List View
+
+Let's start with rendering the list of cat names onto the page. 
+
+9. Tell the `octopus` to initialize the `catListView.init` function.
+
+10. Fetch the `cats` array form the model object.
+
+```
+var octopus = {
+	init: function() {
+            // initialize the view
+            catListView.init();
+	},
+
+    getCats: function() {
+        return model.cats;
+    }
+};
 
 ```
 
+11. Store the `cat-list` element in `catListView.catListItem`.
 
-## `premiumpro.css`
+12. Tell the `catListView.init` method to initialize the `catListView.render` function.
+
+```
+var catListView = {
+	init: function() {
+	    // store the DOM element for easy access later
+            this.catListItem = document.querySelector('.cat-list');
+
+            // render this view (update the DOM elements with the right values)
+            this.render();
+	},
+```
+
+13. Tell the `catListView.render` method to get the `cats` array.
+
+14. Loop over the `cats` array, get the cats names and show them as a list
+
+```
+var catListView = {
+    	render: function() {
+	    // get the cats array from the octopus
+	    var cats = octopus.getCats();
+
+            // loop over the cats
+            for (var i = 0; i < cats.length; i++) {
+                // variable for the current cat
+                var cat = cats[i];
+
+                // make a new cat list item and set its text
+                var item = document.createElement('li');
+                item.textContent = cat.name;
+
+                // add the item to the list
+                this.catListItem.appendChild(item);
+        };
+}
+```
+
+
+
+
+
+ 
+
+***
+
+## `premium-pro.css`
 
