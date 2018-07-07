@@ -6,9 +6,9 @@ Create the basic structure for the index page.
 <!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8">
-	<title>Cat Clicker Premium Pro</title>
-	<link rel="stylesheet" href="css/premium-pro.css">
+    <meta charset="utf-8">
+    <title>Cat Clicker Premium Pro</title>
+    <link rel="stylesheet" href="css/premium-pro.css">
 </head>
 
 <body>
@@ -19,7 +19,7 @@ Create the basic structure for the index page.
 		<span class="click-count"></span>
 	</div>
 
-	<script src="js/premium-pro.js"></script>
+    <script src="js/premium-pro.js"></script>
 </body>
 </html>
 ```
@@ -129,9 +129,9 @@ var octopus = {
             catListView.init();
 	},
 
-    getCats: function() {
-        return model.cats;
-    }
+        getCats: function() {
+            return model.cats;
+        }
 };
 
 ```
@@ -188,39 +188,63 @@ Le's set up the first cat as the `currentCat` and render first cat image when th
 
 2. Tell `octopus.init` to initialize the `catsView.init` function.
 
+3. Fetch the `currentCat` form the model object.
+
 ```
 var octopus = {
+	init: function() {
+	    // set our current cat to the first one in the list
+            model.currentCat = model.cats[0];
 
-    init: function() {
-        // set our current cat to the first one in the list
-        model.currentCat = model.cats[0];
+            // initialize the view
+            catListView.init();
+            catsView.init();
+	},
 
-        // tell our views to initialize
-        catListView.init();
-        catView.init();
-    },
+        getCurrentCat: function() {
+            return model.currentCat;
+        }
 }
 ```
 
-3. Store the `cat-image` element in `catsView.catImageItem`.
+4. Store the `cat-image` element in `catsView.catImageItem`.
 
-4. Tell the `catsView.init` method to initialize the `catsView.render` function.
+5. Tell the `catsView.init` method to initialize the `catsView.render` function.
 
 ```
 var catsView = {
 
-	init: function() {
-        // store the DOM element for easy access later
-        this.catImageItem = document.querySelector('.cat-img');
+  	init: function() {
+            // store the DOM element for easy access later
+            this.catImageItem = document.querySelector('.cat-img');
 
-        // render this view (update the DOM elements with the right values)
-        this.render();
+            // render this view (update the DOM elements with the right values)
+            this.render();
 	},
 ```
 
-5. Tell the `catListView.render` method to get the `cats` array.
+6. Tell the `catsView.render` method to get `currentCat` from `octopus`.
 
-6. Loop over the `cats` array, get the cat names and show them as a list.
+7. Set the image source to current cat's image
+
+```
+var catsView = {
+
+	render: function() {
+	    // get current cat form teh octopus 
+	    var currentCat = octopus.getCurrentCat();
+
+	    // get the current cat image
+            this.catImageItem.src = currentCat.imgSrc;
+	}
+};
+
+```
+
+If you view the `index.html` on a browser, you will see the image of the first cat in the array.
+
+***
+
 
 
 ## `premium-pro.css`
