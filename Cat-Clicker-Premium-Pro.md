@@ -231,21 +231,66 @@ var catsView = {
 var catsView = {
 
 	render: function() {
-	    // get current cat form teh octopus 
+	    // get current cat form the octopus 
 	    var currentCat = octopus.getCurrentCat();
 
-	    // get the current cat image
+	    // get the current cat image source
             this.catImageItem.src = currentCat.imgSrc;
 	}
 };
 
 ```
 
-If you view the `index.html` on a browser, you will see the image of the first cat in the array.
+If you view the `index.html` on a browser, you will see the image of the first cat in the array as well as the list of cat names we set up earlier.
+
+***
+
+### Event listener
+
+Let's make the list of cat names clickable. 
+
+1. Add a `setCurrentCat` method to the `octopus` object.
+
+```
+    // set the currently-selected cat to the object passed in
+    setCurrentCat: function(cat) {
+        model.currentCat = cat;
+    }
+```
+
+2. Add an event listener to the `for` loop in the `catListView.render` function (with a closure-in-a-loop trick).
+
+```
+   // loop over the cats
+        for (var i = 0; i < cats.length; i++) {
+            // variable for the current cat
+            var cat = cats[i];
+
+            // make a new cat list item and set its text
+            var item = document.createElement('li');
+            item.textContent = cat.name;
+
+            // on click, setCurrentCat and render the catsView
+            // (this uses our closure-in-a-loop trick to connect the value
+            //  of the cat variable to the click event function)
+            item.addEventListener('click', (function(catCopy) {
+                return function() {
+                    octopus.setCurrentCat(catCopy);
+                    catsView.render();
+                };
+            })(cat));
+
+            // add the item to the list
+        	this.catListItem.appendChild(item);
+        };
+```
+
+Now the image of the cat changes when you click on the name in the list.
 
 ***
 
 
+*** 
 
 ## `premium-pro.css`
 
@@ -279,3 +324,44 @@ body {
 }
 ```
 
+### Cats View
+
+```
+.cats {
+	max-width: 800px;
+	margin: 0 auto;
+	padding-bottom: 20px;
+}
+
+.cat-img {
+	width: 100%;
+
+}
+
+.cat-name {
+	float: left;
+	margin: 0;
+	padding: 10px 0;
+	text-transform: uppercase;
+}
+
+.click-count {
+	float: right;
+	font-size: 0.8em;
+	padding-top: 10px;
+}
+```
+
+### Responsive
+
+```
+@media screen and (max-width: 800px) {
+	.cat-name,
+	.click-count {
+		padding: 10px;
+	}
+	.cat-list li {
+		padding: 0.4em;
+	}
+}
+```
