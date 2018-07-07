@@ -118,9 +118,9 @@ At the moment nothing is showing, as nothing has been added to the methods.
 
 Let's start with rendering the list of cat names onto the page. 
 
-9. Tell the `octopus` to initialize the `catListView.init` function.
+1. Tell the `octopus` to initialize the `catListView.init` function.
 
-10. Fetch the `cats` array form the model object.
+2. Fetch the `cats` array form the model object.
 
 ```
 var octopus = {
@@ -136,9 +136,9 @@ var octopus = {
 
 ```
 
-11. Store the `cat-list` element in `catListView.catListItem`.
+3. Store the `cat-list` element in `catListView.catListItem`.
 
-12. Tell the `catListView.init` method to initialize the `catListView.render` function.
+4. Tell the `catListView.init` method to initialize the `catListView.render` function.
 
 ```
 var catListView = {
@@ -151,9 +151,9 @@ var catListView = {
 	},
 ```
 
-13. Tell the `catListView.render` method to get the `cats` array.
+5. Tell the `catListView.render` method to get the `cats` array.
 
-14. Loop over the `cats` array, get the cats names and show them as a list
+6. Loop over the `cats` array, get the cats names and show them as a list
 
 ```
 var catListView = {
@@ -185,4 +185,36 @@ var catListView = {
 ***
 
 ## `premium-pro.css`
+
+### basic styles
+
+```
+body {
+	margin: 0;
+	padding: 0;
+	text-align: center;
+	font-family: verdana, sans-serif;
+	font-size: 18px;
+	color: olive;
+}
+```
+
+### Cat List View
+
+```
+.cat-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	margin-bottom: 10px;
+	text-transform: uppercase;
+}
+
+.cat-list li {
+	display: inline-block;
+	padding: 1em;
+}
+```
+
+Let's style the `cat-list` class
 
