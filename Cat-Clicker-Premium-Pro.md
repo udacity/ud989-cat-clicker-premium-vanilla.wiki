@@ -1,6 +1,6 @@
 ## `index.html`
 
-### Create the basic structure for the index page.
+### Index Page
 
 ```
 <!DOCTYPE html>
